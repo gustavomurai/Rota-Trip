@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Rota Trip">
+  <rect width="64" height="64" rx="16" fill="#FC5935"/>
+  <path fill="#fff" transform="rotate(45 32 32)" d="M28 15C28 10 30 6 32 6S36 10 36 15V25L55 37V42L36 35V48L42 53V57L32 54L22 57V53L28 48V35L9 42V37L28 25Z"/>
+</svg>

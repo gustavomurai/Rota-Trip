@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo crear un vídeo de tu viaje en un mapa animado · Rota Trip</title>
+<meta name="description" content="Combina trayectos en coche, moto, avión, tren, metro y barco. Añade fotos y exporta un MP4 en el navegador con Rota Trip.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../docs/apple-touch-icon.png">
+<meta name="theme-color" content="#0f1218">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="guide.css">
+<script src="guide.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../"><img src="../favicon.svg" width="32" height="32" alt="">Rota Trip</a>
+    <nav>
+      <a class="hide-sm" href="#how">Cómo funciona</a>
+      <a class="hide-sm" href="#faq">Preguntas</a>
+      <details class="languages">
+        <summary>ES</summary>
+        <div>
+          <a href="pt.html" hreflang="pt" lang="pt">Português</a>
+          <a href="./" hreflang="en" lang="en">English</a>
+          <a href="es.html" hreflang="es" lang="es" aria-current="page">Español</a>
+          <a href="ru/" hreflang="ru" lang="ru">Русский</a>
+        </div>
+      </details>
+      <a class="btn small" href="../">Abrir editor</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Tu viaje en un mapa animado</h1>
+        <p class="lead">Recorre los Alpes en moto, sube a un avión y muestra las fotos de cada parada. Con Rota Trip puedes contar todo el viaje en un solo vídeo.</p>
+        <div class="cta">
+          <a class="btn big" href="../">Crear un vídeo</a>
+          <p>Gratis y sin registro.<br>Usa Chrome o Edge en un ordenador.</p>
+        </div>
+        <ul class="facts">
+          <li>Seis transportes</li>
+          <li>Hasta 4K y 60 fps</li>
+          <li>Fotos en tu dispositivo</li>
+          <li>4 formatos</li>
+        </ul>
+      </div>
+      <div class="stage">
+        <video src="../docs/demo.mp4" poster="../docs/demo-poster.jpg" muted playsinline loop controls preload="none" aria-label="Viaje en coche de Múnich a Venecia con fotos de las paradas en Innsbruck y Verona"></video>
+      </div>
+    </div>
+  </div>
+  <section id="how">
+    <div class="wrap">
+      <h2>Cómo crear tu vídeo</h2>
+      <p class="sub">Prueba el ejemplo de coche, moto y avión en la pestaña Ruta. Pulsa la barra espaciadora para reproducirlo o arrastra la línea de tiempo para revisar una llegada.</p>
+      <ol class="steps">
+        <li class="step">
+          <span class="node" style="--c:#22c55e" aria-hidden="true">🚩</span>
+          <div>
+            <h3>Añade las paradas</h3>
+            <p>Escribe una ciudad o una dirección y pulsa Intro. Arrastra las paradas para cambiar su orden o usa <strong>Pegar lista</strong> con un lugar por línea.</p>
+            <p>Para seguir en moto, toca <strong>Coche</strong> entre Innsbruck y Venecia y elige <strong>Moto</strong>. Solo cambia ese tramo. Los seis iconos superiores cambian de borrador.</p>
+          </div>
+          <figure class="shot"><a href="../docs/es/step-1.jpg"><img src="../docs/es/step-1.jpg" width="1360" height="800" loading="lazy" alt="Ruta de Múnich a Venecia con las distancias entre paradas"></a></figure>
+        </li>
+        <li class="step">
+          <span class="node" style="--c:#ec4899" aria-hidden="true">📷</span>
+          <div>
+            <h3>Cuenta qué pasó en cada lugar</h3>
+            <p>Abre una parada para cambiar el marcador, su color y su nombre. Añade una leyenda para el momento de la llegada.</p>
+            <p>Arrastra las fotos a la parada y ajusta el tiempo que durará la galería.</p>
+          </div>
+          <figure class="shot"><a href="../docs/es/step-2.jpg"><img src="../docs/es/step-2.jpg" width="1360" height="800" loading="lazy" alt="Menú de una parada con el siguiente vehículo y el marcador"></a></figure>
+        </li>
+        <li class="step">
+          <span class="node" style="--c:#6366f1" aria-hidden="true">🎬</span>
+          <div>
+            <h3>Prepara el recorrido</h3>
+            <p>Elige entre diapositivas y fotos apiladas. Ajusta el título, las pausas y el volumen del vehículo. En Ruta, escribe los segundos junto al vehículo. Alterna entre Por tramo y Tiempo total sin perder tus ajustes. El sonido está desactivado al principio.</p>
+            <p>Revisa la escena final y decide qué nombres aparecerán en el mapa. Guarda el estilo en JSON para reutilizarlo.</p>
+          </div>
+          <figure class="shot"><a href="../docs/es/step-3.jpg"><img src="../docs/es/step-3.jpg" width="1360" height="800" loading="lazy" alt="Galería de fotos apiladas y controles de duración"></a></figure>
+        </li>
+        <li class="step">
+          <span class="node" style="--c:#e5e7eb" aria-hidden="true">🏁</span>
+          <div>
+            <h3>Exporta el MP4</h3>
+            <p>En <strong>Exportar</strong>, elige el formato, la resolución y los fotogramas por segundo. Para un vídeo vertical, empieza con 9:16, 1080p y 30 fps.</p>
+            <p>Mantén la pestaña visible hasta que termine la descarga.</p>
+          </div>
+          <figure class="shot"><a href="../docs/es/step-4.jpg"><img src="../docs/es/step-4.jpg" width="1360" height="800" loading="lazy" alt="Ajustes de calidad y vista previa de un vídeo vertical"></a></figure>
+        </li>
+      </ol>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <h2>Qué puedes personalizar</h2>
+      <p class="sub">Cada tramo puede tener su propio vehículo, duración y color de línea.</p>
+      <dl class="features">
+        <div><dt>Coche y moto</dt><dd>Los dos siguen el perfil de coche de OSRM. Añade paradas intermedias para pasar por una carretera concreta.</dd></div>
+        <div><dt>Avión y barco</dt><dd>Introduce códigos como GRU y JFK y revisa los accesos por carretera. El vuelo es una estimación. Para el barco, elige terminales de ferri o la red aproximada de mar abierto.</dd></div>
+        <div><dt>Tren y metro</dt><dd>Usa estaciones conectadas. El tren admite hasta 1.500 km entre paradas y la búsqueda de metro cubre una diagonal máxima de 90 km.</dd></div>
+        <div><dt>Vehículos en 2D y 3D</dt><dd>Elige un modelo en Vehículos o carga una imagen o un GLB estático de hasta 20 MiB con texturas integradas. <a href="../test/pickup.glb" download>Descargar camioneta de ejemplo</a>.</dd></div>
+        <div><dt>Mapa y cámara</dt><dd>Ajusta el relieve, la inclinación y el zoom. Distingue el camino recorrido del que queda por delante con colores, grosor y brillo. Ajusta la estabilidad y la bruma lejana en Cámara y la inclinación 3D en Vehículos. La altura del terreno puede diferir de la vía en puentes y túneles.</dd></div>
+        <div><dt>Cuentakilómetros</dt><dd>Si el vídeo continúa otro viaje, indica la distancia inicial en Ruta. Puedes ocultar la distancia total.</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section id="video">
+    <div class="wrap">
+      <h2>Un viaje, cuatro formatos</h2>
+      <p class="sub">Elige 720p, 1080p, 1440p o 4K a 30 o 60 fps según la capacidad de tu equipo.</p>
+      <div class="formats">
+        <div class="format"><i style="width:176px;height:99px"></i><b>16:9</b><span>YouTube y televisión</span></div>
+        <div class="format"><i style="width:62px;height:110px"></i><b>9:16</b><span>Reels, Shorts y TikTok</span></div>
+        <div class="format"><i style="width:99px;height:99px"></i><b>1:1</b><span>Publicación cuadrada</span></div>
+        <div class="format"><i style="width:88px;height:110px"></i><b>4:5</b><span>Retrato en el feed</span></div>
+      </div>
+    </div>
+  </section>
+  <section id="faq">
+    <div class="wrap">
+      <h2>Preguntas frecuentes</h2>
+      <div class="faq">
+        <details open><summary>¿Es gratis?</summary><p>Sí. Puedes crear y exportar vídeos sin cuenta ni suscripción. Conserva los créditos de los proveedores de mapas.</p></details>
+        <details><summary>¿Cómo cambio el tema sin modificar el vídeo?</summary><p>Toca el icono de la paleta en el editor para abrir <strong>Apariencia</strong>. Elige Día, Noche, Océano o Salvia. Sistema sigue el modo claro u oscuro del dispositivo. La guía usa el mismo tema. También puedes ampliar los controles y reducir las animaciones del editor.</p></details>
+        <details><summary>¿Cómo puedo guardar el viaje?</summary><p>Guarda un ZIP por viaje con el trazado fijo, las paradas, las fotos procesadas, las leyendas y los ajustes. Usa Importar para abrirlo y vuelve a cargar los modelos GLB o las imágenes del vehículo por separado.</p></details>
+        <details><summary>¿Puedo usar mi ruta GPS?</summary><p>Importa un GPX, un GeoJSON o el archivo <code>shapes.txt</code> de GTFS. En un recorrido fijo, mueve la línea de tiempo y añade una parada en ese instante.</p></details>
+        <details><summary>¿Qué hace el modo libre?</summary><p>Une las paradas con arcos sin seguir carreteras, vías ni terminales. Los recorridos sirven para animaciones. No los uses para navegar.</p></details>
+        <details><summary>¿Dónde se guardan mis fotos?</summary><p>El navegador procesa y guarda las fotos en tu dispositivo. Las búsquedas y coordenadas pueden enviarse a Nominatim, OSRM y Overpass. Los servicios de mapas reciben solicitudes de la zona mostrada. Usa las flechas o el índice para recorrer las siete pestañas. Las sugerencias en línea envían el texto a Photon mientras escribes. Desactívalas en Ruta antes de escribir para buscar solo al confirmar.</p></details>
+        <details><summary>¿Qué hago si falla la exportación?</summary><p>Usa Chrome o Edge con internet, WebGL y WebCodecs. Prueba con 720p, 30 fps y el volumen a cero. Mantén la pestaña visible.</p></details>
+        <details><summary>¿Cómo empiezo de nuevo?</summary><p>Guarda primero los borradores que quieras conservar. Pulsa <strong>Nuevo</strong> y mantén pulsado el botón de confirmación durante tres segundos para borrar todos los borradores. Suéltalo antes para cancelar.</p></details>
+      </div>
+    </div>
+  </section>
+  <section class="final">
+    <div class="wrap">
+      <h2>¿Dónde empieza tu viaje?</h2>
+      <p class="sub">Abre el editor, escribe tu primera parada y pulsa Intro.</p>
+      <a class="btn big" href="../">Crear un vídeo</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Rota Trip · MIT</p>
+    <p>Datos © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL). Mapas de OpenFreeMap, © OpenMapTiles y NASA GIBS. Rutas de OSRM y Overpass. Relieve de AWS Terrain Tiles. Fotos de Wikimedia Commons (CC0).</p>
+  </div>
+</footer>
+</body>
+</html>

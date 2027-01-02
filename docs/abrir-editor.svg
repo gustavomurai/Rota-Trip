@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="46" viewBox="0 0 192 46" role="img" aria-label="Abrir o editor">
+  <rect width="192" height="46" rx="12" fill="#c43814"/>
+  <text x="26" y="29" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="17" fill="white">Abrir o editor</text>
+  <path d="M148 23h18m-7-7 7 7-7 7" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

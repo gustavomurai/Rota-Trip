@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rota Trip · Estúdio de viagens</title>
+<meta name="description" content="Crie um vídeo da sua viagem com mapas animados, veículos 3D, fotos, legendas e exportação MP4 no navegador.">
+<meta property="og:site_name" content="Rota Trip">
+<meta property="og:title" content="Rota Trip · Estúdio de viagens">
+<meta name="theme-color" content="#171b23">
+<link rel="apple-touch-icon" href="docs/apple-touch-icon.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>
+try {
+  const root = document.documentElement;
+  const saved = localStorage.getItem('rt.theme');
+  root.dataset.theme = saved === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'day') :
+    (['day','sage','ocean'].includes(saved) ? saved : 'dark');
+} catch {}
+</script>
+<link rel="stylesheet" href="editor.css?v=6cb870592bb333f9">
+
+
+
+
+</head>
+<body>
+<aside id="panel">
+  <header class="p-head">
+    <div class="brand">
+      <img class="brand-mark" src="favicon.svg" alt="">
+      <div>
+        <h1>Rota Trip</h1>
+        <p class="tagline" data-i18n="app.tagline">A road-trip video on a real map</p>
+      </div>
+    </div>
+    <div class="head-actions">
+      <button class="ghost small" id="newTrip">Novo</button>
+      <button type="button" id="appearance" aria-haspopup="dialog" aria-label="Aparência"></button>
+      <a id="helpLink" class="help" href="guide/" target="_blank" rel="noopener" data-i18n-title="help.title" title="How to use" aria-label="How to use">?</a>
+      <select id="lang" aria-label="Language"><option value="pt">PT</option><option value="es">ES</option><option value="ru">RU</option><option value="en">EN</option></select>
+    </div>
+  </header>
+  <noscript><p class="hint">Rota Trip needs JavaScript. <a href="guide/">Read how it works</a>.</p></noscript>
+
+  <div class="page-nav">
+    <button type="button" id="tabPrev">‹</button>
+    <nav class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="route" data-i18n="tab.route">Route</button>
+      <button class="tab" role="tab" data-tab="vehicle">Vehicles</button>
+      <button class="tab" role="tab" data-tab="map" data-i18n="tab.map">Map</button>
+      <button class="tab" role="tab" data-tab="camera" data-i18n="sec.camera">Camera</button>
+      <button class="tab" role="tab" data-tab="story" data-i18n="tab.story">Story</button>
+      <button class="tab" role="tab" data-tab="timing">Timing</button>
+      <button class="tab" role="tab" data-tab="video" data-i18n="tab.video">Export</button>
+    </nav>
+    <button type="button" id="tabNext">›</button>
+    <label class="tab-index"><span></span><select id="pageIndex"></select></label>
+  </div>
+
+  <div class="p-body">
+    <!-- Маршрут -->
+    <div class="pane" data-pane="route" role="tabpanel">
+      <div class="transport-head"><strong>Transporte</strong><button class="link" id="example">Usar exemplo</button></div>
+      <div class="modes" role="group" aria-label="Transporte">
+        <button data-mode="car"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4 10 2-5h12l2 5m-16 0h16l2 3v5H2v-5zm0 8v2m16-2v2M6 14h2m8 0h2"/></svg></span>Carro</button>
+        <button data-mode="moto"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="16" r="3.5"/><circle cx="19" cy="16" r="3.5"/><path d="M5 16l4-7h6l-4 7H5m14 0L14 5h-3M9 9 7 8H4"/></svg></span>Moto</button>
+        <button data-mode="plane"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m3 8 2-2 7 1 5-5q5-2 4 3l-5 5 1 8-2 2-3-7-5 4v3l-1 1-2-4-3-2 1-1h3l4-4z"/></svg></span>Avião</button>
+        <button data-mode="train"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="5" y="2" width="14" height="16" rx="4"/><path d="M5 11h14M12 3v8M8 15h.3m7.4 0h.3M9 18l-4 4m10-4 4 4M7 20h10"/></svg></span>Trem</button>
+        <button data-mode="metro"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 20V12a10 10 0 0 1 20 0v8M7 21l2-3m8 3-2-3"/><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M7 13h10"/></svg></span>Metrô</button>
+        <button data-mode="boat"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 17 2 12l10-4 10 4-2 5M6 10V5h12v5m-8-5V2h4v3m-2 3v8M2 20q2.5 2 5 0t5 0 5 0 5 0"/></svg></span>Barco</button></div>
+      <label id="water" hidden><select id="waterway" aria-label="Tipo de navegação"><option value="ferry">Balsa ou barca · linhas locais</option><option value="sea">Mar aberto · rotas oceânicas</option></select></label>
+      <p id="modeHint" class="hint"></p>
+      <p class="hint" id="tripHint"></p><ol id="points" class="points"></ol>
+      <div class="points-foot">
+        <button id="btnAddPoint" class="add-point"><span class="add-node" aria-hidden="true">+</span><span data-i18n="points.add">Add a stop</span></button>
+        <button id="btnImport" class="link" data-i18n="points.import">Paste as a list</button>
+      </div>
+      <div id="importBox" class="import" hidden>
+        <textarea id="importText" rows="6" spellcheck="false" data-i18n-placeholder="wp.placeholder" placeholder="Munich
+Innsbruck #rest
+Venice"></textarea>
+        <p class="hint" data-i18n-html="wp.hint">One stop per line. Type: <code>Innsbruck #fuel</code>, a 3-second stop: <code>Verona #sleep ~3</code>, coordinates: <code>Cabin @ 47.26, 11.39</code>. Photos and styling of stops with the same name are kept.</p>
+        <div class="btn-row">
+          <button id="btnImportApply" class="primary" data-i18n="points.importApply">Replace stops</button>
+          <button id="btnImportCancel" class="ghost" data-i18n="points.importCancel">Cancel</button>
+        </div>
+      </div>
+      <div id="routeInfo" role="status" class="info"></div>
+      <div class="transport-head"><button class="link" id="openTrack">Importar GPX, GeoJSON ou GTFS</button><input hidden type="file" id="trackFile" accept=".gpx,.geojson,.json,.txt"><button class="link" id="saveTrack">Baixar GeoJSON</button></div>
+      <div id="gtfsBox" hidden>
+        <label>Traçado da linha (shape_id)<select id="shapeId"></select></label>
+        <button id="useShape" class="primary small">Carregar linha</button>
+        <button id="cancelShape" class="ghost small">Cancelar</button>
+      </div>
+      <div class="hint" id="trackMessage" role="status"></div>
+      <button id="gpsStop" hidden class="ghost small">Adicionar parada neste instante</button>
+      <button id="leaveTrack" hidden class="ghost small">Voltar à rota calculada</button>
+
+      <section class="group">
+        <h2 data-i18n="sec.odometer">Odometer</h2>
+        <div class="odo">
+          <label class="odo-field">
+            <span data-i18n="odo.start">Start at</span>
+            <input id="kmStart" type="number" min="0" step="1" inputmode="numeric">
+            <em data-i18n="hud.km">km</em>
+          </label>
+          <label class="check"><input id="showTotal" type="checkbox"> <span data-i18n="odo.showTotal">Show “of N km”</span></label>
+        </div>
+        <p id="odoHint" class="hint"></p>
+      </section>
+    </div>
+
+    <!-- Ролик -->
+    <div class="pane" data-pane="story" role="tabpanel" hidden>
+      <section class="group">
+        <h2 data-i18n="sec.titles">Captions</h2>
+        <label><span data-i18n="title.label">Title</span> <input id="title" type="text"></label>
+        <label><span data-i18n="subtitle.label">Subtitle</span> <input id="subtitle" type="text"></label>
+      </section>
+
+      <section class="group">
+        <h2 data-i18n="sec.gallery">Photos at stops</h2>
+        <div class="styles" role="radiogroup">
+          <label class="style-card">
+            <input type="radio" name="galleryStyle" value="stack">
+            <span class="style-art stack" aria-hidden="true"><i></i><i></i><i></i></span>
+            <b data-i18n="gallery.stack">Polaroids</b><small data-i18n="gallery.stackHint">dropped in a pile</small>
+          </label>
+          <label class="style-card">
+            <input type="radio" name="galleryStyle" value="slides">
+            <span class="style-art slides" aria-hidden="true"><i></i><em></em></span>
+            <b data-i18n="gallery.slides">Slides</b><small data-i18n="gallery.slidesHint">one after another</small>
+          </label>
+        </div>
+        <label class="row"><span data-i18n="gallery.size">Photo size, %</span><input id="photoSize" type="range" min="40" max="100" step="5"><output></output></label>
+        <label class="row"><span data-i18n="gallery.time">Seconds per photo</span><input id="photoTime" type="range" min="0.3" max="6" step="0.1"><output></output></label>
+        <p class="hint" data-i18n="gallery.hint">Photos are added in the stop menu on the Route tab, where you can also set how long the whole gallery of that stop lasts. The car waits while the gallery plays.</p>
+      </section>
+
+    </div>
+
+    <div class="pane" data-pane="timing" role="tabpanel" hidden>
+      <section class="group">
+        <h2>Efeitos sonoros</h2><label class="row"><span>Som do veículo, %</span><input id="soundVolume" type="range" min="0" max="100" step="1"><output></output></label>
+<p class="hint">Zero deixa o vídeo mudo. O som acompanha o movimento na prévia e no MP4.</p></section><section class="group"><h2 data-i18n="sec.timing">Timing</h2>
+        <label class="row"><span data-i18n="timing.drive">Driving, s</span><input id="drive" type="range" min="5" max="600" step="1"><output></output></label>
+        <label class="row"><span data-i18n="timing.intro">Intro, s</span><input id="intro" type="range" min="0" max="6" step="0.5"><output></output></label>
+        <label class="row"><span data-i18n="timing.outro">Outro, s</span><input id="outro" type="range" min="0" max="8" step="0.5"><output></output></label>
+        <label class="row"><span data-i18n="timing.hold">Stop without photos, s</span><input id="hold" type="range" min="0" max="4" step="0.5"><output></output></label>
+        <p class="total"><span data-i18n="timing.total">Video length</span><b id="durTotal">0:00</b></p>
+      </section>
+    </div>
+
+    <!-- Карта -->
+    <div class="pane" data-pane="camera" role="tabpanel" hidden>
+      <section class="group">
+        <h2 data-i18n="sec.camera">Camera</h2>
+        <label><span data-i18n="camera.mode">Mode</span>
+          <select id="mode">
+            <option value="follow" data-i18n="camera.follow">Follow the road (rotates)</option>
+            <option value="overview">Mostrar todo o percurso</option><option value="north" data-i18n="camera.north">North always up</option>
+          </select></label>
+        <label class="row"><span data-i18n="camera.zoom">Zoom</span><input id="zoom" type="range" min="2" max="17" step="0.1"><output></output></label>
+        <label class="row"><span data-i18n="camera.pitch">Pitch</span><input id="pitch" type="range" min="0" max="72" step="1"><output></output></label>
+        <label class="row"><span data-i18n="camera.offset">Car below center</span><input id="carOffset" type="range" min="0" max="0.4" step="0.01"><output></output></label>
+      </section>
+
+    </div>
+
+    <div class="pane" data-pane="map" role="tabpanel" hidden>
+      <section class="group">
+        <h2 data-i18n="sec.map">Map</h2>
+        <label><span data-i18n="map.style">Style</span>
+          <select id="style">
+            <option value="liberty" data-i18n="style.liberty">Liberty — colorful</option>
+            <option value="bright" data-i18n="style.bright">Bright — classic OSM</option>
+            <option value="positron" data-i18n="style.positron">Positron — light minimal</option>
+            <option value="fiord" data-i18n="style.fiord">Fiord — dark blue</option>
+            <option value="dark" data-i18n="style.dark">Dark</option>
+          </select></label>
+        <div class="grid2">
+          <label class="check"><input id="hillshade" type="checkbox"> <span data-i18n="map.hillshade">Hillshade</span></label>
+          <label class="check"><input id="terrain" type="checkbox"> <span data-i18n="map.terrain">3D terrain</span></label>
+        </div>
+        <label class="row"><span data-i18n="map.terrainScale">Terrain exaggeration</span><input id="terrainScale" type="range" min="0.5" max="4" step="0.1"><output></output></label>
+        <label class="check"><input type="checkbox" id="declutter"><span>Evitar sobreposição de bandeiras</span></label>
+      </section>
+      <section class="group">
+        <h2 id="trailTitle">Route line</h2>
+        <label class="color-row"><span data-i18n="map.routeColor">Route color</span><input id="routeColor" type="color"></label>
+        <label class="row"><span>Espessura, px</span><input id="trailWidth" type="range" min="2" max="14" step="1"><output></output></label>
+        <label class="row"><span>Brilho, %</span><input id="glow" type="range" min="0" max="100" step="1"><output></output></label>
+        <label class="color-row"><span>Trajeto à frente</span><input id="aheadColor" type="color"></label>
+      </section>
+
+    </div>
+
+    <div class="pane" data-pane="vehicle" role="tabpanel" hidden>
+      <section class="group">
+        <h2 data-i18n="sec.car">Car</h2>
+        <label class="check"><input id="car3d" type="checkbox"> <span data-i18n="map.car3d">3D car</span></label>
+        <label class="color-row"><span data-i18n="map.carColor">Color</span><input id="carColor" type="color"></label>
+        <label class="row"><span data-i18n="map.carSize">Size</span><input id="carSize" type="range" min="0.4" max="2" step="0.05"><output></output></label>
+        <label>Modelo 3D local · GLB até 20 MB<input type="file" id="modelFile" accept=".glb"></label>
+        <p class="hint" id="modelStatus" role="status">Modelo estático com texturas incorporadas. Válido nesta sessão.</p>
+        <label class="row"><span>Rotação do GLB, °</span><input id="modelYaw" type="range" min="-180" max="180" step="5"><output></output></label>
+<a href="test/pickup.glb" download class="link">Baixar picape de exemplo</a> <button id="clearModel" class="link" hidden>Restaurar modelo padrão</button>
+        <label><span data-i18n="map.carFile">Custom image (PNG, nose up)</span> <input id="carFile" type="file" accept="image/*"></label>
+      </section>
+    </div>
+
+    <!-- Видео -->
+    <div class="pane" data-pane="video" role="tabpanel" hidden>
+      <section class="group">
+        <h2 data-i18n="video.format">Aspect</h2>
+        <div class="formats" role="radiogroup">
+          <label class="fmt"><input type="radio" name="format" value="16:9"><span class="fmt-art" style="--aw:34px;--ah:19px"></span><b>16:9</b><small data-i18n="format.wide">YouTube</small></label>
+          <label class="fmt"><input type="radio" name="format" value="9:16"><span class="fmt-art" style="--aw:15px;--ah:27px"></span><b>9:16</b><small data-i18n="format.tall">Reels, Shorts, TikTok</small></label>
+          <label class="fmt"><input type="radio" name="format" value="1:1"><span class="fmt-art" style="--aw:23px;--ah:23px"></span><b>1:1</b><small data-i18n="format.square">Feed</small></label>
+        </div>
+        <div class="grid2">
+          <label><span data-i18n="video.quality">Quality</span>
+            <select id="res"><option value="720">720p</option><option value="1080">1080p</option><option value="2160">4K</option></select></label>
+          <label><span data-i18n="video.fps">Frames per second</span>
+            <select id="fps"><option value="30">30</option><option value="60">60</option></select></label>
+        </div>
+        <label class="row"><span data-i18n="video.bitrate">Bitrate, Mbit/s</span><input id="bitrate" type="range" min="4" max="60" step="1"><output></output></label>
+        <p class="hint" data-i18n="export.hint">Export renders frame by frame in this tab: keep it visible. Requires Chrome, Edge or Arc (WebCodecs).</p>
+      </section>
+      <a class="attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap · ODbL</a>
+      <p class="attribution" data-i18n="footer">Map data © OpenStreetMap contributors (ODbL). Tiles by OpenFreeMap, routing by OSRM, terrain by AWS Terrain Tiles.</p>
+    </div>
+  </div>
+
+  <footer class="p-foot">
+    <div id="exportProgress" hidden>
+      <div class="bar"><div id="exportBar"></div></div>
+      <div class="export-row"><span id="exportText">…</span><button id="btnCancelExport" class="ghost small" data-i18n="export.cancel">Cancel</button></div>
+    </div>
+    <div class="foot-row">
+      <div class="foot-meta"><div><b id="footDur">0:00</b><span id="footRatio"></span></div><span id="footSize"></span></div>
+      <button id="btnExport" class="primary" data-i18n="btn.export">Export MP4</button>
+    </div>
+  </footer>
+</aside>
+
+<main id="viewport">
+  <div id="stage-wrap">
+    <div id="stage">
+      <div id="map"></div>
+      <canvas id="hud"></canvas>
+    </div>
+  </div>
+  <button id="routeNotice" hidden></button>
+  <div id="playbar">
+    <button id="rewind"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2h2v12H2zM14 2 5 8l9 6z"/></svg></button><button id="btnPlay" data-i18n-title="play.title" title="Space — play / pause" aria-pressed="false">
+      <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6l7.6-4.8z" fill="currentColor"/></svg>
+      <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 3h2.6v10H4.5zM8.9 3h2.6v10H8.9z" fill="currentColor"/></svg>
+    </button>
+    <div class="scrub-wrap">
+      <div id="marks"></div>
+      <input id="scrub" type="range" min="0" max="1" step="0.01" value="0">
+    </div>
+    <span id="timeLabel">0:00 / 0:00</span>
+    <button id="editFocus" type="button" aria-label="Ampliar editor"></button>
+    <button id="previewFocus" type="button" aria-label="Ampliar prévia"></button>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
+<script type="module" src="editor.js?v=6cb870592bb333f9"></script>
+</body>
+</html>

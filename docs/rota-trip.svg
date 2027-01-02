@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="292" viewBox="0 0 1200 292" role="img" aria-labelledby="title desc">
+  <title id="title">Rota Trip</title>
+  <desc id="desc">Uma rota atravessa os Alpes e segue de avião para o outro lado das montanhas.</desc>
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".4">
+      <stop stop-color="#101c2a"/><stop offset=".5" stop-color="#153244"/><stop offset="1" stop-color="#2b6471"/>
+    </linearGradient>
+    <linearGradient id="shade">
+      <stop stop-color="#101c2a"/><stop offset=".3" stop-color="#101c2a" stop-opacity=".98"/><stop offset=".65" stop-color="#101c2a" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="edge"><rect width="1200" height="292" rx="24"/></clipPath>
+    <path id="plane" d="M28 15C28 10 30 6 32 6S36 10 36 15V25L55 37V42L36 35V48L42 53V57L32 54L22 57V53L28 48V35L9 42V37L28 25Z"/>
+    <g id="stop"><circle r="13" fill="#122737" stroke="#ff7348" stroke-width="4"/><circle r="5" fill="white"/></g>
+  </defs>
+  <g clip-path="url(#edge)">
+    <rect width="1200" height="292" fill="url(#sky)"/>
+    <path stroke="#95cdd0" stroke-width="1" opacity=".14" stroke-dasharray="3 7" d="M0 60H1200M0 146H1200M0 232H1200M532 0V292M703 0V292M874 0V292M1045 0V292"/>
+    <circle cx="1026" cy="123" r="79" fill="#ffb77b"/>
+    <path fill="#57909a" d="M332 273L592 85 691 148 796 62 943 177 1080 83 1200 139V292H332Z"/>
+    <path fill="#9cc4bb" d="M720 124L796 62 878 126 809 95 788 111 777 97Z"/>
+    <path fill="#306072" d="M490 270L697 113 846 210 980 75 1041 132 1133 44 1200 114V292H490Z"/>
+    <path fill="#c4dcd0" d="M911 145L980 75 1041 132 1004 114 992 125 977 101 958 126 950 120ZM1041 132L1133 44 1200 114 1157 94 1134 70 1123 95 1109 89Z"/>
+    <path fill="#214657" d="M300 292L536 181 630 224 728 157 845 229 956 161 1054 189 1200 123V292Z"/>
+    <path fill="#122c3d" d="M300 198Q535 160 722 249T1200 165V292H300Z"/>
+    <path fill="#0b202d" d="M610 292Q829 187 950 228T1200 205V292Z"/>
+    <rect width="1200" height="292" fill="url(#shade)"/>
+    <path d="M490 312Q507 255 580 247T658 213Q673 190 619 191T606 156L685 126" fill="none" stroke="#ff7348" stroke-width="6" stroke-linecap="round"/>
+    <use href="#stop" x="580" y="247"/><use href="#stop" x="685" y="126"/>
+    <path d="M703 112Q784 43 861 47M920 60Q980 83 1000 196" stroke="#ffac72" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="7 11"/>
+    <use href="#plane" fill="white" transform="translate(856 18) rotate(104 32 32)"/>
+    <use href="#stop" x="1003" y="214"/>
+    <g transform="translate(62 80) scale(1.26)">
+      <rect width="64" height="64" rx="16" fill="#fc5935"/>
+      <use href="#plane" fill="white" transform="rotate(45 32 32)"/>
+    </g>
+    <g font-family="Inter,Arial,sans-serif" fill="#fff">
+      <text x="164" y="149" font-size="84" font-weight="800" letter-spacing="-4">Rota Trip</text>
+      <text x="63" y="211" font-size="30" font-weight="500" fill="#cce6e7">Sua viagem no mapa, em vídeo</text>
+    </g>
+  </g>
+</svg>
