@@ -125,9 +125,6 @@ O editor usa serviços externos para mapas, relevo, fontes, bibliotecas e rotas.
 
 </details>
 
-
-
-
 ---
 
 **Dados e licenças** · [Licença MIT do Rota Trip](LICENSE)
